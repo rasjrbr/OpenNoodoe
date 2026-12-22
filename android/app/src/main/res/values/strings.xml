@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">OpenNoodoe</string>
     <string name="notification_service_name">OpenNoodoe notification bridge</string>
     <string name="status_disconnected">DISCONNECTED</string>
@@ -176,77 +176,79 @@
     <string name="product_template_needed">Import a compatible clock or speedometer theme you have permission to use, then choose it as your editing template. This app includes no third-party themes.</string>
     <string name="product_choose_template">Choose a theme to edit</string>
 
-    <string name="diagnostic_scan_complete">Scan complete</string>
-    <string name="diagnostic_selected_photo">"Selected photo: "</string>
-    <string name="diagnostic_normal_mode">Normal mode</string>
-    <string name="diagnostic_service_starting">Starting service</string>
-    <string name="diagnostic_connection">Connection</string>
-    <string name="diagnostic_system_info">System information</string>
-    <string name="diagnostic_scan_refresh">Scan / refresh paired devices</string>
-    <string name="diagnostic_connect_saved">Connect saved device</string>
-    <string name="diagnostic_disconnect">Disconnect</string>
-    <string name="diagnostic_recording_session">Recording session</string>
-    <string name="diagnostic_begin_capture">Start new capture</string>
-    <string name="diagnostic_capture_waiting">Waiting for capture</string>
-    <string name="diagnostic_dashboard_riding">Dashboard information and riding status</string>
-    <string name="diagnostic_read_device_info">Read device information</string>
-    <string name="diagnostic_read_riding_info">Read riding data</string>
-    <string name="diagnostic_no_device_info">No device information</string>
-    <string name="diagnostic_no_riding_info">No riding information</string>
-    <string name="diagnostic_read_meter_profile">Read VCU / battery profile (Ionex)</string>
-    <string name="diagnostic_not_queried">Not queried</string>
-    <string name="diagnostic_clock_settings">Clock and vehicle settings</string>
-    <string name="diagnostic_sync_clock">Send phone time</string>
-    <string name="diagnostic_welcome_on">Turn on welcome light</string>
-    <string name="diagnostic_welcome_off">Turn off light</string>
-    <string name="diagnostic_username">User name</string>
-    <string name="diagnostic_brightness">Brightness 0–100, 255=auto</string>
-    <string name="diagnostic_welcome_use">Use vehicle welcome-light setting</string>
-    <string name="diagnostic_metric">km / Celsius</string>
-    <string name="diagnostic_24hour">24-hour time</string>
-    <string name="diagnostic_send_preferences">Send supported settings</string>
-    <string name="diagnostic_observed">Normal</string>
-    <string name="diagnostic_no_change">No change</string>
-    <string name="diagnostic_error_stop">Error / stop</string>
-    <string name="diagnostic_reset_operation">Reset</string>
-    <string name="diagnostic_no_bluetooth">Bluetooth permission or adapter unavailable</string>
-    <string name="diagnostic_searching">Searching Classic Bluetooth</string>
-    <string name="diagnostic_scan_failed">Could not start scan</string>
-    <string name="diagnostic_permission_denied">Bluetooth permission denied</string>
-    <string name="diagnostic_service_waiting">Waiting for service connection</string>
-    <string name="diagnostic_unknown_device">Unknown</string>
-    <string name="diagnostic_paired_marker">"  [paired]"</string>
-    <string name="info_part">PART</string>
-    <string name="info_assembly">ASSY</string>
-    <string name="info_panel">PANEL</string>
-    <string name="info_protocol">PROTOCOL</string>
-    <string name="info_resource">RESOURCE</string>
-    <string name="info_resource_id">RESOURCE ID</string>
-    <string name="info_language_pack">LANG PACK</string>
-    <string name="info_dashboard">DASHBOARD</string>
-    <string name="hazard_oqc_requires_read">OQC WRITE blocked: successful READ and two backups are required on the current connection.</string>
-    <string name="hazard_oqc_changed">OQC WRITE blocked: device data changed since the last backup. Review the new READ result.</string>
-    <string name="hazard_oqc_input_error">"OQC WRITE input error: "</string>
-    <string name="hazard_oqc_write_failed">OQC WRITE failed: status=</string>
-    <string name="hazard_oqc_readback_failed">OQC WRITE returned success, but readback comparison failed. Stop further writes.</string>
-    <string name="hazard_oqc_complete">"OQC WRITE and full-field readback comparison complete. Backup: "</string>
-    <string name="hazard_factory_reset_accepted">FACTORY RESET command accepted. The connection may close or the dashboard may restart.</string>
-    <string name="hazard_factory_reset_failed">FACTORY RESET failed: status=</string>
-    <string name="hazard_firmware_checked">"Firmware verification complete. Starting transfer: "</string>
-    <string name="hazard_firmware_blocked">"Firmware installation blocked/failed: "</string>
-    <string name="hazard_resource_complete">Resource pack transfer completion acknowledged. Keep power on until dashboard processing finishes.</string>
-    <string name="hazard_resource_failed">Resource pack transfer failed. Stop further operations and preserve the logs.</string>
-    <string name="hazard_resource_blocked">"Resource installation blocked/failed: "</string>
-    <string name="hazard_oqc_read_failed">OQC READ/backup failed: status=</string>
-    <string name="hazard_oqc_backup_failed">"Could not create OQC backup file: "</string>
-    <string name="hazard_oqc_backups_complete">"OQC READ and internal/external backups complete: "</string>
-    <string name="hazard_operation_blocked">" blocked: "</string>
-    <string name="hazard_operation_no_status">" blocked: could not read riding status."</string>
-    <string name="hazard_operation_status">" blocked: status="</string>
-    <string name="hazard_operation_unarmed">" blocked: hazard session is not armed."</string>
-    <string name="hazard_firmware_begin_failed">Firmware BEGIN negotiation failed. Installation did not start.</string>
-    <string name="hazard_firmware_transfer_failed">Firmware file transfer failed. Keep the dashboard powered and prepare the official recovery procedure.</string>
-    <string name="hazard_firmware_complete">Firmware transfer completion acknowledged. Do not disconnect power until dashboard installation finishes.</string>
-    <string name="hazard_firmware_done_failed">Firmware DONE failed: status=</string>
-    <string name="hazard_resource_checked">Resource pack verified. Starting transfer of %1$d files</string>
+    <!-- New diagnostic/hardware labels have EN, PT-BR and original Korean where applicable.
+         Other locales intentionally fall back to English until translated. Keep lint active for all other resources. -->
+    <string name="diagnostic_scan_complete" tools:ignore="MissingTranslation">Scan complete</string>
+    <string name="diagnostic_selected_photo" tools:ignore="MissingTranslation">"Selected photo: "</string>
+    <string name="diagnostic_normal_mode" tools:ignore="MissingTranslation">Normal mode</string>
+    <string name="diagnostic_service_starting" tools:ignore="MissingTranslation">Starting service</string>
+    <string name="diagnostic_connection" tools:ignore="MissingTranslation">Connection</string>
+    <string name="diagnostic_system_info" tools:ignore="MissingTranslation">System information</string>
+    <string name="diagnostic_scan_refresh" tools:ignore="MissingTranslation">Scan / refresh paired devices</string>
+    <string name="diagnostic_connect_saved" tools:ignore="MissingTranslation">Connect saved device</string>
+    <string name="diagnostic_disconnect" tools:ignore="MissingTranslation">Disconnect</string>
+    <string name="diagnostic_recording_session" tools:ignore="MissingTranslation">Recording session</string>
+    <string name="diagnostic_begin_capture" tools:ignore="MissingTranslation">Start new capture</string>
+    <string name="diagnostic_capture_waiting" tools:ignore="MissingTranslation">Waiting for capture</string>
+    <string name="diagnostic_dashboard_riding" tools:ignore="MissingTranslation">Dashboard information and riding status</string>
+    <string name="diagnostic_read_device_info" tools:ignore="MissingTranslation">Read device information</string>
+    <string name="diagnostic_read_riding_info" tools:ignore="MissingTranslation">Read riding data</string>
+    <string name="diagnostic_no_device_info" tools:ignore="MissingTranslation">No device information</string>
+    <string name="diagnostic_no_riding_info" tools:ignore="MissingTranslation">No riding information</string>
+    <string name="diagnostic_read_meter_profile" tools:ignore="MissingTranslation">Read VCU / battery profile (Ionex)</string>
+    <string name="diagnostic_not_queried" tools:ignore="MissingTranslation">Not queried</string>
+    <string name="diagnostic_clock_settings" tools:ignore="MissingTranslation">Clock and vehicle settings</string>
+    <string name="diagnostic_sync_clock" tools:ignore="MissingTranslation">Send phone time</string>
+    <string name="diagnostic_welcome_on" tools:ignore="MissingTranslation">Turn on welcome light</string>
+    <string name="diagnostic_welcome_off" tools:ignore="MissingTranslation">Turn off light</string>
+    <string name="diagnostic_username" tools:ignore="MissingTranslation">User name</string>
+    <string name="diagnostic_brightness" tools:ignore="MissingTranslation">Brightness 0–100, 255=auto</string>
+    <string name="diagnostic_welcome_use" tools:ignore="MissingTranslation">Use vehicle welcome-light setting</string>
+    <string name="diagnostic_metric" tools:ignore="MissingTranslation">km / Celsius</string>
+    <string name="diagnostic_24hour" tools:ignore="MissingTranslation">24-hour time</string>
+    <string name="diagnostic_send_preferences" tools:ignore="MissingTranslation">Send supported settings</string>
+    <string name="diagnostic_observed" tools:ignore="MissingTranslation">Normal</string>
+    <string name="diagnostic_no_change" tools:ignore="MissingTranslation">No change</string>
+    <string name="diagnostic_error_stop" tools:ignore="MissingTranslation">Error / stop</string>
+    <string name="diagnostic_reset_operation" tools:ignore="MissingTranslation">Reset</string>
+    <string name="diagnostic_no_bluetooth" tools:ignore="MissingTranslation">Bluetooth permission or adapter unavailable</string>
+    <string name="diagnostic_searching" tools:ignore="MissingTranslation">Searching Classic Bluetooth</string>
+    <string name="diagnostic_scan_failed" tools:ignore="MissingTranslation">Could not start scan</string>
+    <string name="diagnostic_permission_denied" tools:ignore="MissingTranslation">Bluetooth permission denied</string>
+    <string name="diagnostic_service_waiting" tools:ignore="MissingTranslation">Waiting for service connection</string>
+    <string name="diagnostic_unknown_device" tools:ignore="MissingTranslation">Unknown</string>
+    <string name="diagnostic_paired_marker" tools:ignore="MissingTranslation">"  [paired]"</string>
+    <string name="info_part" tools:ignore="MissingTranslation">PART</string>
+    <string name="info_assembly" tools:ignore="MissingTranslation">ASSY</string>
+    <string name="info_panel" tools:ignore="MissingTranslation">PANEL</string>
+    <string name="info_protocol" tools:ignore="MissingTranslation">PROTOCOL</string>
+    <string name="info_resource" tools:ignore="MissingTranslation">RESOURCE</string>
+    <string name="info_resource_id" tools:ignore="MissingTranslation">RESOURCE ID</string>
+    <string name="info_language_pack" tools:ignore="MissingTranslation">LANG PACK</string>
+    <string name="info_dashboard" tools:ignore="MissingTranslation">DASHBOARD</string>
+    <string name="hazard_oqc_requires_read" tools:ignore="MissingTranslation">OQC WRITE blocked: successful READ and two backups are required on the current connection.</string>
+    <string name="hazard_oqc_changed" tools:ignore="MissingTranslation">OQC WRITE blocked: device data changed since the last backup. Review the new READ result.</string>
+    <string name="hazard_oqc_input_error" tools:ignore="MissingTranslation">"OQC WRITE input error: "</string>
+    <string name="hazard_oqc_write_failed" tools:ignore="MissingTranslation">OQC WRITE failed: status=</string>
+    <string name="hazard_oqc_readback_failed" tools:ignore="MissingTranslation">OQC WRITE returned success, but readback comparison failed. Stop further writes.</string>
+    <string name="hazard_oqc_complete" tools:ignore="MissingTranslation">"OQC WRITE and full-field readback comparison complete. Backup: "</string>
+    <string name="hazard_factory_reset_accepted" tools:ignore="MissingTranslation">FACTORY RESET command accepted. The connection may close or the dashboard may restart.</string>
+    <string name="hazard_factory_reset_failed" tools:ignore="MissingTranslation">FACTORY RESET failed: status=</string>
+    <string name="hazard_firmware_checked" tools:ignore="MissingTranslation">"Firmware verification complete. Starting transfer: "</string>
+    <string name="hazard_firmware_blocked" tools:ignore="MissingTranslation">"Firmware installation blocked/failed: "</string>
+    <string name="hazard_resource_complete" tools:ignore="MissingTranslation">Resource pack transfer completion acknowledged. Keep power on until dashboard processing finishes.</string>
+    <string name="hazard_resource_failed" tools:ignore="MissingTranslation">Resource pack transfer failed. Stop further operations and preserve the logs.</string>
+    <string name="hazard_resource_blocked" tools:ignore="MissingTranslation">"Resource installation blocked/failed: "</string>
+    <string name="hazard_oqc_read_failed" tools:ignore="MissingTranslation">OQC READ/backup failed: status=</string>
+    <string name="hazard_oqc_backup_failed" tools:ignore="MissingTranslation">"Could not create OQC backup file: "</string>
+    <string name="hazard_oqc_backups_complete" tools:ignore="MissingTranslation">"OQC READ and internal/external backups complete: "</string>
+    <string name="hazard_operation_blocked" tools:ignore="MissingTranslation">" blocked: "</string>
+    <string name="hazard_operation_no_status" tools:ignore="MissingTranslation">" blocked: could not read riding status."</string>
+    <string name="hazard_operation_status" tools:ignore="MissingTranslation">" blocked: status="</string>
+    <string name="hazard_operation_unarmed" tools:ignore="MissingTranslation">" blocked: hazard session is not armed."</string>
+    <string name="hazard_firmware_begin_failed" tools:ignore="MissingTranslation">Firmware BEGIN negotiation failed. Installation did not start.</string>
+    <string name="hazard_firmware_transfer_failed" tools:ignore="MissingTranslation">Firmware file transfer failed. Keep the dashboard powered and prepare the official recovery procedure.</string>
+    <string name="hazard_firmware_complete" tools:ignore="MissingTranslation">Firmware transfer completion acknowledged. Do not disconnect power until dashboard installation finishes.</string>
+    <string name="hazard_firmware_done_failed" tools:ignore="MissingTranslation">Firmware DONE failed: status=</string>
+    <string name="hazard_resource_checked" tools:ignore="MissingTranslation">Resource pack verified. Starting transfer of %1$d files</string>
 </resources>
