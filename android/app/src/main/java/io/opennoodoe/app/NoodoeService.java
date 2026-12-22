@@ -254,7 +254,7 @@ public final class NoodoeService extends Service {
     private volatile String oqcStatusText = "Not read";
     private volatile String meterProfileText = "Not read";
     private volatile String transferStatusText = "Idle";
-    private volatile String hazardStatusText = "대기";
+    private volatile String hazardStatusText = "Waiting";
     private volatile String operationStateText = "IDLE";
     private volatile boolean hazardSessionArmed;
     private volatile DeviceInfo currentDeviceInfo;
@@ -609,7 +609,7 @@ public final class NoodoeService extends Service {
                 return;
             }
             if (desired == null || !hasValidOqcBackup()) {
-                setHazardStatus("OQC WRITE 차단: 현재 연결에서 성공한 READ 및 이중 백업이 필요합니다.");
+                setHazardStatus(localizedStatus(R.string.hazard_oqc_requires_read));
                 return;
             }
             if (!verifyStationary("OQC WRITE")) {
@@ -618,29 +618,29 @@ public final class NoodoeService extends Service {
             byte[] prior = latestOqcRaw == null ? null : latestOqcRaw.clone();
             OqcData fresh = performOqcReadAndBackup("pre-write");
             if (fresh == null || prior == null || !Arrays.equals(prior, latestOqcRaw)) {
-                setHazardStatus("OQC WRITE 차단: 직전 백업 이후 장치 데이터가 달라졌습니다. 새 READ 내용을 검토하십시오.");
+                setHazardStatus(localizedStatus(R.string.hazard_oqc_changed));
                 return;
             }
             byte[] writePayload;
             try {
                 writePayload = desired.toWritePayload();
             } catch (IllegalArgumentException error) {
-                setHazardStatus("OQC WRITE 입력 오류: " + error.getMessage());
+                setHazardStatus(localizedStatus(R.string.hazard_oqc_input_error) + error.getMessage());
                 return;
             }
             log("HAZARD OQC_DATA_WRITE payload=" + ByteCodec.hex(writePayload));
             byte[] reply = sendAndAwait(0x11, CommandFrame.WRITE, writePayload, 0,
                     "OQC_DATA_WRITE", 8_000);
             if (!replyStatusOk(reply)) {
-                setHazardStatus("OQC WRITE 실패: status=" + status(reply == null ? new byte[0] : reply));
+                setHazardStatus(localizedStatus(R.string.hazard_oqc_write_failed) + status(reply == null ? new byte[0] : reply));
                 return;
             }
             OqcData readback = performOqcReadAndBackup("post-write");
             if (readback == null || !desired.writableFieldsEqual(readback)) {
-                setHazardStatus("OQC WRITE 응답은 성공했지만 재읽기 비교가 실패했습니다. 추가 쓰기를 중단하십시오.");
+                setHazardStatus(localizedStatus(R.string.hazard_oqc_readback_failed));
                 return;
             }
-            setHazardStatus("OQC WRITE 및 전체 필드 재읽기 비교 완료. 백업: " + oqcBackupPath);
+            setHazardStatus(localizedStatus(R.string.hazard_oqc_complete) + oqcBackupPath);
         });
     }
 
@@ -655,9 +655,9 @@ public final class NoodoeService extends Service {
             byte[] reply = sendAndAwait(0x0F, CommandFrame.WRITE, new byte[0], 0,
                     "FACTORY_RESET", 8_000);
             if (replyStatusOk(reply)) {
-                setHazardStatus("FACTORY RESET 명령 수락. 연결 종료 또는 계기판 재시작 가능성이 있습니다.");
+                setHazardStatus(localizedStatus(R.string.hazard_factory_reset_accepted));
             } else {
-                setHazardStatus("FACTORY RESET 실패: status="
+                setHazardStatus(localizedStatus(R.string.hazard_factory_reset_failed)
                         + status(reply == null ? new byte[0] : reply));
             }
         });
@@ -683,10 +683,10 @@ public final class NoodoeService extends Service {
                 }
                 recordHazardPackage("firmware", firmware.displayName, firmware.sha256,
                         "target=" + major + "." + minor + " bytes=" + firmware.data.length);
-                setHazardStatus("펌웨어 검증 완료. 전송 시작: " + firmware.displayName);
+                setHazardStatus(localizedStatus(R.string.hazard_firmware_checked) + firmware.displayName);
                 transferFirmware(firmware);
             } catch (Exception error) {
-                setHazardStatus("펌웨어 설치 차단/실패: " + error.getMessage());
+                setHazardStatus(localizedStatus(R.string.hazard_firmware_blocked) + error.getMessage());
             }
         });
     }
@@ -725,14 +725,14 @@ public final class NoodoeService extends Service {
                                 + " languagePack=" + resource.languagePackId
                                 + " files=" + resource.files.size()
                                 + " bytes=" + resource.totalBytes);
-                setHazardStatus("리소스 팩 검증 완료. " + resource.files.size() + "개 파일 전송 시작");
+                setHazardStatus(localizedStatus(R.string.hazard_resource_checked, resource.files.size()));
                 boolean complete = transferFiles(LOCATION_RESOURCE, resource.contentId, resource.files,
                         "RESOURCE " + resource.major + "." + resource.minor);
                 setHazardStatus(complete
-                        ? "리소스 팩 전송 완료 응답 수신. 계기판 처리가 끝날 때까지 전원을 유지하십시오."
-                        : "리소스 팩 전송 실패. 추가 작업을 중단하고 로그를 보존하십시오.");
+                        ? localizedStatus(R.string.hazard_resource_complete)
+                        : localizedStatus(R.string.hazard_resource_failed));
             } catch (Exception error) {
-                setHazardStatus("리소스 설치 차단/실패: " + error.getMessage());
+                setHazardStatus(localizedStatus(R.string.hazard_resource_blocked) + error.getMessage());
             }
         });
     }
@@ -2115,7 +2115,7 @@ public final class NoodoeService extends Service {
         byte[] payload = sendAndAwait(0x11, CommandFrame.READ, new byte[0], 0,
                 "OQC_DATA_READ " + reason, 8_000);
         if (payload == null || payload.length < 139 || status(payload) != 0) {
-            setHazardStatus("OQC READ/백업 실패: status="
+            setHazardStatus(localizedStatus(R.string.hazard_oqc_read_failed)
                     + status(payload == null ? new byte[0] : payload)
                     + " bytes=" + (payload == null ? 0 : payload.length));
             return null;
@@ -2126,7 +2126,7 @@ public final class NoodoeService extends Service {
             return data;
         } catch (Exception error) {
             invalidateOqcBackup();
-            setHazardStatus("OQC 백업 파일 생성 실패: " + error.getMessage());
+            setHazardStatus(localizedStatus(R.string.hazard_oqc_backup_failed) + error.getMessage());
             return null;
         }
     }
@@ -2163,26 +2163,26 @@ public final class NoodoeService extends Service {
         log("OQC_BACKUP internal=" + internalFile.getAbsolutePath()
                 + " external=" + externalFile.getAbsolutePath());
         log("OQC_BACKUP raw=" + ByteCodec.hex(payload));
-        setHazardStatus("OQC READ 및 내부/외부 백업 완료: " + externalFile.getAbsolutePath());
+        setHazardStatus(localizedStatus(R.string.hazard_oqc_backups_complete) + externalFile.getAbsolutePath());
     }
 
     private boolean verifyStationary(String operation) {
         try {
             requireHazardConnection(operation);
         } catch (IllegalStateException error) {
-            setHazardStatus(operation + " 차단: " + error.getMessage());
+            setHazardStatus(operation + localizedStatus(R.string.hazard_operation_blocked) + error.getMessage());
             return false;
         }
         byte[] reply = sendAndAwait(0x0C, CommandFrame.READ, new byte[0], 0,
                 operation + " STATIONARY CHECK", 6_000);
         if (reply == null || reply.length < 11) {
-            setHazardStatus(operation + " 차단: 주행 상태를 읽지 못했습니다.");
+            setHazardStatus(operation + localizedStatus(R.string.hazard_operation_no_status));
             return false;
         }
         RidingStatus riding = RidingStatus.fromReply(reply);
         updateRidingStatus(riding);
         if (riding.status != 0 || riding.currentSpeed != 0) {
-            setHazardStatus(operation + " 차단: status=" + riding.status
+            setHazardStatus(operation + localizedStatus(R.string.hazard_operation_status) + riding.status
                     + ", currentSpeed=" + riding.currentSpeed);
             return false;
         }
@@ -2203,7 +2203,7 @@ public final class NoodoeService extends Service {
         if (hazardSessionArmed) {
             return true;
         }
-        setHazardStatus(operation + " 차단: 위험 세션이 열리지 않았습니다.");
+        setHazardStatus(operation + localizedStatus(R.string.hazard_operation_unarmed));
         return false;
     }
 
@@ -2253,11 +2253,11 @@ public final class NoodoeService extends Service {
                 FileTransferPayloads.negotiate(task, FileTransferPayloads.TYPE_FILE,
                         LOCATION_FIRMWARE, firmware.data.length, FileTransferPayloads.BEGIN,
                         firmware.contentId), 0, "FIRMWARE BEGIN", 10_000))) {
-            setHazardStatus("펌웨어 BEGIN 협상 실패. 설치는 시작되지 않았습니다.");
+            setHazardStatus(localizedStatus(R.string.hazard_firmware_begin_failed));
             return;
         }
         if (!transferOne(task, 1, file, 1, true)) {
-            setHazardStatus("펌웨어 파일 전송 실패. 계기판 전원을 유지하고 공식 복구 절차를 준비하십시오.");
+            setHazardStatus(localizedStatus(R.string.hazard_firmware_transfer_failed));
             return;
         }
         byte[] done = sendAndAwait(0x0A, CommandFrame.WRITE,
@@ -2266,9 +2266,9 @@ public final class NoodoeService extends Service {
                         firmware.contentId), 0, "FIRMWARE DONE", 15_000);
         if (replyStatusOk(done)) {
             setTransferStatus("FIRMWARE: transfer accepted");
-            setHazardStatus("펌웨어 전송 완료 응답 수신. 계기판 설치가 끝날 때까지 전원을 차단하지 마십시오.");
+            setHazardStatus(localizedStatus(R.string.hazard_firmware_complete));
         } else {
-            setHazardStatus("펌웨어 DONE 실패: status="
+            setHazardStatus(localizedStatus(R.string.hazard_firmware_done_failed)
                     + status(done == null ? new byte[0] : done));
         }
     }
@@ -2807,6 +2807,10 @@ public final class NoodoeService extends Service {
         if (riding.status == 0 && riding.keyStateKnown) {
             onDashboardKeyState(riding.keyOn);
         }
+    }
+
+    private String localizedStatus(int resourceId, Object... args) {
+        return AppLanguageSettings.wrap(this).getString(resourceId, args);
     }
 
     private void setHazardStatus(String value) {

@@ -402,7 +402,7 @@ public final class HomeScreen {
         row.setGravity(Gravity.TOP);
         row.setPadding(0, dp(7), 0, dp(7));
         TextView labelView = text(label, 13, false, MUTED);
-        labelView.setSingleLine(true);
+        labelView.setSingleLine(false);
         row.addView(labelView, new LinearLayout.LayoutParams(dp(150),
                 LinearLayout.LayoutParams.WRAP_CONTENT));
         TextView valueView = text(initialValue, 13, true, INK);
@@ -425,21 +425,21 @@ public final class HomeScreen {
                 : valueOrDash(info.bikeSeries));
         productionValueView.setText(oqc == null ? "—"
                 : "S/N " + valueOrDash(oqc.serialNumber)
-                        + "\nPART " + valueOrDash(oqc.partialNumber)
-                        + "  ·  ASSY " + valueOrDash(oqc.assemblyNumber));
+                        + "\n" + string(R.string.info_part) + " " + valueOrDash(oqc.partialNumber)
+                        + "  ·  " + string(R.string.info_assembly) + " " + valueOrDash(oqc.assemblyNumber));
         hardwareValueView.setText(info == null ? "—"
                 : "HW " + info.hardwareVersion + "  ·  PCBA " + valueOrDash(info.pcba)
                         + "\nMAC " + valueOrDash(info.mac)
-                        + (oqc == null ? "" : "  ·  PANEL " + oqc.panelVersion));
+                        + (oqc == null ? "" : "  ·  " + string(R.string.info_panel) + " " + oqc.panelVersion));
         softwareValueView.setText(info == null ? "—"
                 : "FW " + info.firmwareMajor + "." + info.firmwareMinor
                         + "  ·  BOOT " + info.bootMajor + "." + info.bootMinor
-                        + "\nPROTOCOL " + info.protocolMajor + "." + info.protocolMinor
+                        + "\n" + string(R.string.info_protocol) + " " + info.protocolMajor + "." + info.protocolMinor
                         + " (" + info.protocolFamilyLabel() + ")"
-                        + "  ·  RESOURCE " + info.resourceMajor + "." + info.resourceMinor
-                        + "\nRESOURCE ID " + info.resourceId
-                        + "  ·  LANG PACK " + info.languagePackId
-                        + "  ·  DASHBOARD " + info.defaultDashboard);
+                        + "  ·  " + string(R.string.info_resource) + " " + info.resourceMajor + "." + info.resourceMinor
+                        + "\n" + string(R.string.info_resource_id) + " " + info.resourceId
+                        + "  ·  " + string(R.string.info_language_pack) + " " + info.languagePackId
+                        + "  ·  " + string(R.string.info_dashboard) + " " + info.defaultDashboard);
     }
 
     private static String valueOrDash(String value) {
@@ -763,10 +763,10 @@ public final class HomeScreen {
         band.addView(languageLabel);
         String[] languageLabels = activity.getResources().getStringArray(R.array.language_options);
         int selectedLanguage = AppLanguageSettings.position(activity);
-        for (int rowIndex = 0; rowIndex < 2; rowIndex++) {
+        for (int rowIndex = 0; rowIndex * 3 < languageLabels.length; rowIndex++) {
             LinearLayout languageRow = horizontal();
             if (rowIndex > 0) languageRow.setPadding(0, dp(6), 0, 0);
-            for (int column = 0; column < 3; column++) {
+            for (int column = 0; column < 3 && rowIndex * 3 + column < languageLabels.length; column++) {
                 int index = rowIndex * 3 + column;
                 Button languageButton = languageModeButton(languageLabels[index], index,
                         selectedLanguage);

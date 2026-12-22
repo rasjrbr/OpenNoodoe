@@ -1,6 +1,6 @@
 # OpenNoodoe
 
-[한국어](README.ko.md) · [Download APK](https://github.com/SerialSniffyHeck3r/OpenNoodoe/releases/latest) · [MIT license](LICENSE)
+[한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Download APK](https://github.com/SerialSniffyHeck3r/OpenNoodoe/releases/latest) · [MIT license](LICENSE)
 
 An Android companion for a stock KYMCO Noodoe dashboard, developed by **Veritas Studio / SerialSniffyHeck3r**. Connect directly over Bluetooth without a Noodoe account or server. No firmware replacement is involved.
 

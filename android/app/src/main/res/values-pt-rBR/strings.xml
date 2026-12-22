@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OpenNoodoe</string>
+    <string name="notification_service_name">Serviço de notificações do OpenNoodoe</string>
+    <string name="status_disconnected">DESCONECTADO</string>
+    <string name="status_key_on">IGNIÇÃO LIGADA</string>
+    <string name="status_key_off">IGNIÇÃO DESLIGADA</string>
+    <string name="status_vehicle_waiting">Aguardando veículo</string>
+    <string name="action_connect">Conectar</string>
+    <string name="action_disconnect">Desconectar</string>
+    <string name="status_available">Pronto</string>
+    <string name="status_vehicle_disconnected">Veículo não conectado</string>
+    <string name="speed_content_description">Velocidade</string>
+    <string name="section_vehicle_system">Informações do veículo e do sistema</string>
+    <string name="group_vehicle">VEÍCULO</string>
+    <string name="field_model_code">Código do modelo</string>
+    <string name="field_vehicle_profile">Perfil do veículo</string>
+    <string name="group_noodoe_unit">UNIDADE NOODOE</string>
+    <string name="field_device_identifier">Identificador do dispositivo</string>
+    <string name="field_production_info">Informações do produto</string>
+    <string name="field_hardware">Hardware</string>
+    <string name="group_software">SOFTWARE</string>
+    <string name="field_version">Versão</string>
+    <string name="vehicle_profile_format">MÁX. %1$d km/h · TIPO %2$d · MOTOR %3$d</string>
+    <string name="section_time_welcome">Hora e luz de boas-vindas</string>
+    <string name="action_sync_time">Sincronizar hora atual</string>
+    <string name="action_set_time">Definir outro horário</string>
+    <string name="welcome_light">Luz automática de boas-vindas</string>
+    <string name="welcome_light_description">Acende automaticamente ao se aproximar do veículo</string>
+    <string name="welcome_standby">Bluetooth em espera após desligar a ignição</string>
+    <string-array name="welcome_standby_options">
+        <item>10 min (sem luz automática)</item>
+        <item>1 dia</item>
+        <item>2 dias</item>
+        <item>3 dias</item>
+    </string-array>
+    <string name="welcome_disabled">Luz automática desativada</string>
+    <string name="welcome_immediate_disabled">A luz automática não está disponível com espera de 10 minutos</string>
+    <string name="welcome_active_format">Acende por 2 min ao se aproximar · %1$d/3 nesta ignição</string>
+    <string name="action_save_welcome">Salvar ajustes da luz de boas-vindas</string>
+    <string name="welcome_sent">Ajustes da luz de boas-vindas enviados</string>
+    <string name="welcome_saved">Salvo · será aplicado na próxima conexão</string>
+    <string name="section_notifications">Notificações do celular</string>
+    <string name="notification_display">Mostrar notificações no painel</string>
+    <string name="notification_description">Chamadas, mensagens e notificações de apps</string>
+    <string name="notification_calls">Notificações de chamadas</string>
+    <string name="notification_messages">Notificações de mensagens</string>
+    <string name="notification_hide_content">Ocultar conteúdo das notificações</string>
+    <string name="privacy_mode_on">Modo de privacidade ATIVADO</string>
+    <string name="privacy_mode_off">Modo de privacidade DESATIVADO</string>
+    <string name="privacy_mode_enable">Ativar modo de privacidade</string>
+    <string name="privacy_mode_disable">Desativar modo de privacidade</string>
+    <string name="notification_apps_all">Apps comuns: todos</string>
+    <string name="notification_apps_selected">Apps comuns: %1$d selecionados</string>
+    <string name="action_choose_apps">Escolher apps para exibir</string>
+    <string name="action_notification_access">Acesso a notificações</string>
+    <string name="dashboard_date">Data do painel</string>
+    <string name="dashboard_time">Hora do painel</string>
+    <string name="section_photos">Fotos</string>
+    <string name="action_choose_image">Escolher imagem</string>
+    <string name="action_send_dashboard">Enviar ao painel</string>
+    <string name="photo_slot_selected">Posição %1$d selecionada</string>
+    <string name="photo_slot_ready">Imagem pronta para a posição %1$d</string>
+    <string name="photo_select_required">Escolha primeiro uma foto para esta posição</string>
+    <string name="photo_crop_title">Posicionar foto</string>
+    <string name="photo_crop_reset">Redefinir</string>
+    <string name="photo_crop_use">Usar foto</string>
+    <string name="photo_crop_load_failed">Não foi possível abrir a imagem selecionada.</string>
+    <string name="photo_crop_save_failed">Não foi possível salvar a imagem recortada.</string>
+    <string name="section_dashboard_theme">Temas do painel</string>
+    <string name="action_clock_theme">Aplicar tema de relógio</string>
+    <string name="action_speed_theme">Aplicar tema de velocímetro</string>
+    <string name="theme_description">Importe seus próprios temas compatíveis ou personalize um tema salvo neste dispositivo.</string>
+    <string name="action_theme_library">Biblioteca de temas</string>
+    <string name="action_create_theme">Criar tema</string>
+    <string name="theme_library_title">Biblioteca de temas</string>
+    <string name="theme_reference_clock">Relógio digital preservado</string>
+    <string name="theme_reference_speed">Velocímetro digital preservado</string>
+    <string name="theme_custom_clock">Tema de relógio personalizado</string>
+    <string name="theme_custom_speed">Tema de velocímetro personalizado</string>
+    <string name="theme_source_preserved">Referência preservada · %1$d arquivos</string>
+    <string name="theme_source_custom">Criado neste dispositivo · %1$d arquivos</string>
+    <string name="theme_apply_description">Isso substitui o tema ativo na posição selecionada do painel.</string>
+    <string name="action_apply_theme">Aplicar</string>
+    <string name="theme_choose_type">Escolher tipo de tema</string>
+    <string-array name="theme_type_options">
+        <item>Relógio</item>
+        <item>Velocímetro</item>
+    </string-array>
+    <string name="theme_type_clock">relógio</string>
+    <string name="theme_type_speed">velocímetro</string>
+    <string name="theme_create_confirm_title">Criar tema</string>
+    <string name="theme_create_confirm_description">Cria um tema de %1$s a partir da foto recortada e das opções CFG selecionadas. A estrutura validada do modelo é preservada e o pacote completo é salvo antes da transferência.</string>
+    <string name="action_create_apply">Criar e aplicar</string>
+    <string name="action_import_theme">Importar pacote</string>
+    <string name="theme_import_choose_type">Destino do pacote importado</string>
+    <string name="theme_import_confirm_title">Importar pacote de transmissão</string>
+    <string name="theme_import_confirm_description">Valida, preserva e aplica este pacote compilado como tema de %1$s. Arquivos ZIP de appData editáveis não são pacotes de transmissão.</string>
+    <string name="action_import_apply">Importar e aplicar</string>
+    <string name="action_official_archive">Arquivo oficial</string>
+    <string name="theme_source_official_archive">Arquivo oficial baixado · %1$d arquivos</string>
+    <string name="theme_official_archive_title">Temas oficiais preservados</string>
+    <string name="theme_official_archive_description">Digite a URL HTTPS de um catálogo de temas do OpenNoodoe. Somente pacotes compilados com SHA-256 e manifesto MD5 interno válidos podem ser salvos e enviados.</string>
+    <string name="theme_repository_url_hint">https://example.org/noodoe/catalog.json</string>
+    <string name="action_load_catalog">Carregar</string>
+    <string name="theme_repository_https_required">O repositório deve usar uma URL HTTPS.</string>
+    <string name="theme_catalog_loading">Carregando catálogo de temas preservados…</string>
+    <string name="theme_catalog_empty">Este catálogo não contém temas compatíveis.</string>
+    <string name="theme_catalog_failed">Não foi possível carregar o catálogo: %1$s</string>
+    <string name="theme_catalog_item_detail">%1$s · %2$s</string>
+    <string name="theme_size_unknown">tamanho desconhecido</string>
+    <string name="theme_official_apply_description">Baixa, valida, preserva e aplica este pacote de tema compilado. Origem: %1$s</string>
+    <string name="action_download_apply">Baixar e aplicar</string>
+    <string name="theme_cfg_settings_title">Configuração do tema</string>
+    <string name="theme_accent_color">Cor de destaque</string>
+    <string name="theme_accent_color_hint">#00A77A</string>
+    <string name="theme_show_period">Mostrar AM/PM</string>
+    <string name="theme_show_weekday">Mostrar dia da semana</string>
+    <string name="theme_speed_bar_style">Estilo da barra de velocidade</string>
+    <string-array name="theme_speed_bar_options">
+        <item>Estilo 1</item>
+        <item>Estilo 2</item>
+        <item>Estilo 3</item>
+        <item>Estilo 4</item>
+    </string-array>
+    <string name="action_choose_background">Escolher fundo</string>
+    <string name="theme_invalid_color">Digite uma cor no formato #RRGGBB.</string>
+    <string name="section_vehicle_settings">Configurações do veículo</string>
+    <string name="hint_display_name">Nome exibido</string>
+    <string name="automatic_brightness">Brilho automático</string>
+    <string name="brightness_auto">Brilho automático</string>
+    <string name="brightness_percent">Brilho %1$d%%</string>
+    <string name="metric_celsius">Quilômetros e Celsius</string>
+    <string name="time_24_hour">Formato de 24 horas</string>
+    <string name="action_apply_settings">Aplicar configurações</string>
+    <string name="section_device_management">Gerenciamento do dispositivo</string>
+    <string name="app_theme">Tema do aplicativo</string>
+    <string-array name="theme_options">
+        <item>Automático</item>
+        <item>Claro</item>
+        <item>Escuro</item>
+    </string-array>
+    <string name="app_language">Idioma</string>
+    <string-array name="language_options">
+        <item>Sistema</item>
+        <item>English</item>
+        <item>繁體中文</item>
+        <item>简体中文</item>
+        <item>한국어</item>
+        <item>日本語</item>
+        <item>Português (Brasil)</item>
+    </string-array>
+    <string name="action_choose_device">Escolher dispositivo</string>
+    <string name="reset_noodoe">Redefinir Noodoe</string>
+    <string name="reset_description">Excluir conteúdo e configurações do usuário</string>
+    <string name="action_reset">Redefinir</string>
+    <string name="action_test_mode">Modo de teste</string>
+    <string name="device_unnamed">Dispositivo sem nome</string>
+    <string name="device_bluetooth">Dispositivo Bluetooth</string>
+    <string name="device_choose_title">Escolher dispositivo Noodoe</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_pair_new">Parear novo dispositivo</string>
+    <string name="device_none_paired">Nenhum dispositivo Bluetooth pareado</string>
+    <string name="service_preparing">Preparando serviço</string>
+    <string name="notification_apps_title">Apps exibidos no painel</string>
+    <string name="action_save">Salvar</string>
+    <string-array name="theme_authoring_type_options">
+        <item>Relógio</item>
+        <item>Velocímetro</item>
+    </string-array>
+    <string-array name="theme_import_type_options">
+        <item>Relógio</item>
+        <item>Clima</item>
+        <item>Velocímetro</item>
+        <item>Ao meu redor</item>
+    </string-array>
+    <string name="theme_type_weather">clima</string>
+    <string name="theme_type_around_me">Ao meu redor</string>
+    <string name="theme_custom_weather">Tema de clima importado</string>
+    <string name="theme_custom_around_me">Tema Ao meu redor importado</string>
+    <string name="theme_source_imported">Pacote de transmissão importado · %1$d arquivos</string>
+    <string name="product_system_data">Informações do sistema</string>
+    <string name="product_production_read">Ler informações de fabricação</string>
+    <string name="product_template_needed">Importe um tema compatível de relógio ou velocímetro que você tenha autorização para usar e selecione-o como modelo de edição. Este aplicativo não inclui temas de terceiros.</string>
+    <string name="product_choose_template">Escolher tema para editar</string>
+    <string name="diagnostic_scan_complete">Busca concluída</string>
+    <string name="diagnostic_selected_photo">"Foto selecionada: "</string>
+    <string name="diagnostic_normal_mode">Modo normal</string>
+    <string name="diagnostic_service_starting">Iniciando serviço</string>
+    <string name="diagnostic_connection">Conexão</string>
+    <string name="diagnostic_system_info">Informações do sistema</string>
+    <string name="diagnostic_scan_refresh">Buscar / atualizar pareados</string>
+    <string name="diagnostic_connect_saved">Conectar dispositivo salvo</string>
+    <string name="diagnostic_disconnect">Desconectar</string>
+    <string name="diagnostic_recording_session">Sessão de registro</string>
+    <string name="diagnostic_begin_capture">Iniciar nova captura</string>
+    <string name="diagnostic_capture_waiting">Aguardando captura</string>
+    <string name="diagnostic_dashboard_riding">Informações do painel e da condução</string>
+    <string name="diagnostic_read_device_info">Ler dados do dispositivo</string>
+    <string name="diagnostic_read_riding_info">Ler dados de condução</string>
+    <string name="diagnostic_no_device_info">Sem informações do dispositivo</string>
+    <string name="diagnostic_no_riding_info">Sem dados de condução</string>
+    <string name="diagnostic_read_meter_profile">Ler perfil VCU / bateria (Ionex)</string>
+    <string name="diagnostic_not_queried">Não consultado</string>
+    <string name="diagnostic_clock_settings">Relógio e configurações do veículo</string>
+    <string name="diagnostic_sync_clock">Enviar hora do celular</string>
+    <string name="diagnostic_welcome_on">Ligar luz de boas-vindas</string>
+    <string name="diagnostic_welcome_off">Desligar luz</string>
+    <string name="diagnostic_username">Nome do usuário</string>
+    <string name="diagnostic_brightness">Brilho 0–100, 255=automático</string>
+    <string name="diagnostic_welcome_use">Usar luz de boas-vindas do veículo</string>
+    <string name="diagnostic_metric">km / Celsius</string>
+    <string name="diagnostic_24hour">Formato de 24 horas</string>
+    <string name="diagnostic_send_preferences">Enviar configurações permitidas</string>
+    <string name="diagnostic_observed">Normal</string>
+    <string name="diagnostic_no_change">Sem alteração</string>
+    <string name="diagnostic_error_stop">Erro / parar</string>
+    <string name="diagnostic_reset_operation">Redefinir</string>
+    <string name="diagnostic_no_bluetooth">Sem permissão ou adaptador Bluetooth</string>
+    <string name="diagnostic_searching">Buscando Bluetooth clássico</string>
+    <string name="diagnostic_scan_failed">Não foi possível iniciar a busca</string>
+    <string name="diagnostic_permission_denied">Permissão Bluetooth negada</string>
+    <string name="diagnostic_service_waiting">Aguardando conexão com o serviço</string>
+    <string name="diagnostic_unknown_device">Desconhecido</string>
+    <string name="diagnostic_paired_marker">"  [pareado]"</string>
+    <string name="info_part">PEÇA</string>
+    <string name="info_assembly">CONJUNTO</string>
+    <string name="info_panel">PAINEL</string>
+    <string name="info_protocol">PROTOCOLO</string>
+    <string name="info_resource">RECURSO</string>
+    <string name="info_resource_id">ID DO RECURSO</string>
+    <string name="info_language_pack">PACOTE DE IDIOMA</string>
+    <string name="info_dashboard">PAINEL</string>
+    <string name="hazard_oqc_requires_read">Gravação OQC bloqueada: é necessária uma leitura bem-sucedida e duas cópias de segurança na conexão atual.</string>
+    <string name="hazard_oqc_changed">Gravação OQC bloqueada: os dados do dispositivo mudaram desde o último backup. Revise o resultado da nova leitura.</string>
+    <string name="hazard_oqc_input_error">"Erro de entrada na gravação OQC: "</string>
+    <string name="hazard_oqc_write_failed">Falha na gravação OQC: status=</string>
+    <string name="hazard_oqc_readback_failed">A gravação OQC retornou sucesso, mas a comparação com a releitura falhou. Interrompa novas gravações.</string>
+    <string name="hazard_oqc_complete">"Gravação OQC e comparação de todos os campos concluídas. Backup: "</string>
+    <string name="hazard_factory_reset_accepted">Comando de restauração de fábrica aceito. A conexão pode encerrar ou o painel pode reiniciar.</string>
+    <string name="hazard_factory_reset_failed">Falha na restauração de fábrica: status=</string>
+    <string name="hazard_firmware_checked">"Verificação do firmware concluída. Iniciando transferência: "</string>
+    <string name="hazard_firmware_blocked">"Instalação do firmware bloqueada/falhou: "</string>
+    <string name="hazard_resource_complete">Transferência do pacote de recursos confirmada. Mantenha a alimentação até o painel terminar o processamento.</string>
+    <string name="hazard_resource_failed">Falha na transferência do pacote de recursos. Interrompa outras operações e preserve os registros.</string>
+    <string name="hazard_resource_blocked">"Instalação do pacote de recursos bloqueada/falhou: "</string>
+    <string name="hazard_oqc_read_failed">Falha na leitura OQC/backup: status=</string>
+    <string name="hazard_oqc_backup_failed">"Não foi possível criar o arquivo de backup OQC: "</string>
+    <string name="hazard_oqc_backups_complete">"Leitura OQC e backups interno/externo concluídos: "</string>
+    <string name="hazard_operation_blocked">" bloqueada: "</string>
+    <string name="hazard_operation_no_status">" bloqueada: não foi possível ler o estado de condução."</string>
+    <string name="hazard_operation_status">" bloqueada: status="</string>
+    <string name="hazard_operation_unarmed">" bloqueada: sessão de risco não está habilitada."</string>
+    <string name="hazard_firmware_begin_failed">Falha na negociação BEGIN do firmware. A instalação não foi iniciada.</string>
+    <string name="hazard_firmware_transfer_failed">Falha na transferência do firmware. Mantenha o painel energizado e prepare o procedimento oficial de recuperação.</string>
+    <string name="hazard_firmware_complete">Transferência do firmware confirmada. Não desligue a alimentação até o painel concluir a instalação.</string>
+    <string name="hazard_firmware_done_failed">Falha na etapa DONE do firmware: status=</string>
+    <string name="hazard_resource_checked">Pacote de recursos verificado. Iniciando a transferência de %1$d arquivos</string>
+</resources>

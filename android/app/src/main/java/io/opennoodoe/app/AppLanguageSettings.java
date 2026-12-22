@@ -13,11 +13,12 @@ public final class AppLanguageSettings {
     public static final String SIMPLIFIED_CHINESE = "zh-CN";
     public static final String KOREAN = "ko";
     public static final String JAPANESE = "ja";
+    public static final String BRAZILIAN_PORTUGUESE = "pt-BR";
 
     private static final String PREFS = "opennoodoe_ui";
     private static final String KEY_LANGUAGE = "language";
     private static final String[] SUPPORTED = {
-            SYSTEM, ENGLISH, TRADITIONAL_CHINESE, SIMPLIFIED_CHINESE, KOREAN, JAPANESE
+            SYSTEM, ENGLISH, TRADITIONAL_CHINESE, SIMPLIFIED_CHINESE, KOREAN, JAPANESE, BRAZILIAN_PORTUGUESE
     };
 
     private AppLanguageSettings() {}
@@ -64,6 +65,7 @@ public final class AppLanguageSettings {
         Configuration configuration = context.getResources().getConfiguration();
         Locale system = BuildVersionLocale.first(configuration);
         String language = system.getLanguage();
+        if ("pt".equals(language)) return BRAZILIAN_PORTUGUESE;
         if (Locale.KOREAN.getLanguage().equals(language)) return KOREAN;
         if (Locale.JAPANESE.getLanguage().equals(language)) return JAPANESE;
         if (Locale.CHINESE.getLanguage().equals(language)) {

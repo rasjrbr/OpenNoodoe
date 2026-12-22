@@ -157,7 +157,7 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
                 addDevice(device);
                 if (homeScreen != null && service != null) homeScreen.update(service.snapshot());
             } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(intent.getAction())) {
-                stateView.setText("검색 완료");
+                stateView.setText(getString(R.string.diagnostic_scan_complete));
             }
         }
     };
@@ -227,7 +227,7 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
                         if (homeScreen != null) homeScreen.setSelectedImage(croppedImage);
                     });
                 } else {
-                    transferView.setText("선택한 사진: " + selectedImage);
+                    transferView.setText(getString(R.string.diagnostic_selected_photo) + selectedImage);
                 }
             }
             selectingHomeImage = false;
@@ -426,11 +426,11 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
         TextView title = text(getString(R.string.product_system_data), 20, true);
         titleRow.addView(title, new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        Button home = button("일반 모드");
+        Button home = button(getString(R.string.diagnostic_normal_mode));
         home.setOnClickListener(view -> showHomeMode());
         titleRow.addView(home);
         root.addView(titleRow);
-        stateView = text("서비스 시작 중", 13, true);
+        stateView = text(getString(R.string.diagnostic_service_starting), 13, true);
         stateView.setTextColor(ACCENT);
         stateView.setPadding(0, dp(3), 0, dp(7));
         root.addView(stateView);
@@ -438,7 +438,7 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
         HorizontalScrollView tabScroll = new HorizontalScrollView(this);
         tabScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout tabRow = horizontal();
-        String[] names = {"연결", "시스템 정보"};
+        String[] names = {getString(R.string.diagnostic_connection), getString(R.string.diagnostic_system_info)};
         for (int i = 0; i < names.length; i++) {
             int index = i;
             Button tab = button(names[i]);
@@ -509,7 +509,7 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
     private LinearLayout connectionPage() {
         LinearLayout page = vertical();
         page.addView(section("Classic Bluetooth SPP"));
-        Button scan = button("기기 검색 / 페어링 목록 새로고침");
+        Button scan = button(getString(R.string.diagnostic_scan_refresh));
         scan.setOnClickListener(view -> refreshDevices(true));
         page.addView(scan);
         deviceAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, deviceLabels);
@@ -521,41 +521,41 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
         });
         page.addView(list, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(210)));
         LinearLayout row = horizontal();
-        Button connect = button("저장 기기 연결");
+        Button connect = button(getString(R.string.diagnostic_connect_saved));
         connect.setOnClickListener(view -> run(NoodoeService::connectSaved));
-        Button disconnect = button("연결 해제");
+        Button disconnect = button(getString(R.string.diagnostic_disconnect));
         disconnect.setOnClickListener(view -> run(NoodoeService::disconnect));
         row.addView(connect, weighted());
         row.addView(disconnect, weighted());
         page.addView(row);
-        page.addView(section("기록 세션"));
-        Button capture = button("새 캡처 세션 시작");
+        page.addView(section(getString(R.string.diagnostic_recording_session)));
+        Button capture = button(getString(R.string.diagnostic_begin_capture));
         capture.setOnClickListener(view -> run(NoodoeService::beginCaptureSession));
         page.addView(capture);
-        captureView = selectable("캡처 대기");
+        captureView = selectable(getString(R.string.diagnostic_capture_waiting));
         page.addView(captureView);
         return page;
     }
 
     private LinearLayout vehiclePage() {
         LinearLayout page = vertical();
-        page.addView(section("계기판 정보와 주행 상태"));
+        page.addView(section(getString(R.string.diagnostic_dashboard_riding)));
         LinearLayout readRow = horizontal();
-        Button info = button("기기 정보 읽기");
+        Button info = button(getString(R.string.diagnostic_read_device_info));
         info.setOnClickListener(view -> run(NoodoeService::requestDeviceInfo));
-        Button riding = button("주행 정보 읽기");
+        Button riding = button(getString(R.string.diagnostic_read_riding_info));
         riding.setOnClickListener(view -> run(NoodoeService::requestRidingStatus));
         readRow.addView(info, weighted());
         readRow.addView(riding, weighted());
         page.addView(readRow);
-        infoView = selectable("기기 정보 없음");
+        infoView = selectable(getString(R.string.diagnostic_no_device_info));
         page.addView(infoView);
-        ridingView = selectable("주행 정보 없음");
+        ridingView = selectable(getString(R.string.diagnostic_no_riding_info));
         page.addView(ridingView);
-        Button meterProfile = button("VCU / 배터리 프로필 읽기 (Ionex 계열)");
+        Button meterProfile = button(getString(R.string.diagnostic_read_meter_profile));
         meterProfile.setOnClickListener(view -> run(NoodoeService::requestMeterProfile));
         page.addView(meterProfile);
-        meterProfileView = selectable("미조회");
+        meterProfileView = selectable(getString(R.string.diagnostic_not_queried));
         page.addView(meterProfileView);
         Button production = button(getString(R.string.product_production_read));
         production.setOnClickListener(view -> run(NoodoeService::requestOqcData));
@@ -564,26 +564,26 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
         page.addView(oqcView);
         transferView = selectable("");
         page.addView(transferView);
-        page.addView(section("시계와 차량 설정"));
-        Button clock = button("휴대전화 시각 전송");
+        page.addView(section(getString(R.string.diagnostic_clock_settings)));
+        Button clock = button(getString(R.string.diagnostic_sync_clock));
         clock.setOnClickListener(view -> run(NoodoeService::syncClock));
         page.addView(clock);
         LinearLayout light = horizontal();
-        Button on = button("웰컴 라이트 켜기");
+        Button on = button(getString(R.string.diagnostic_welcome_on));
         on.setOnClickListener(view -> run(value -> value.setBreathingLight(true)));
-        Button off = button("라이트 끄기");
+        Button off = button(getString(R.string.diagnostic_welcome_off));
         off.setOnClickListener(view -> run(value -> value.setBreathingLight(false)));
         light.addView(on, weighted());
         light.addView(off, weighted());
         page.addView(light);
-        EditText user = input("사용자 이름", "OpenNoodoe");
-        EditText brightness = input("밝기 0..100, 255=자동", "255");
-        CheckBox breathing = check("차량 설정의 웰컴 라이트 사용", true);
-        CheckBox metric = check("km / 섭씨", true);
-        CheckBox time24 = check("24시간제", true);
+        EditText user = input(getString(R.string.diagnostic_username), "OpenNoodoe");
+        EditText brightness = input(getString(R.string.diagnostic_brightness), "255");
+        CheckBox breathing = check(getString(R.string.diagnostic_welcome_use), true);
+        CheckBox metric = check(getString(R.string.diagnostic_metric), true);
+        CheckBox time24 = check(getString(R.string.diagnostic_24hour), true);
         page.addView(user); page.addView(brightness); page.addView(breathing);
         page.addView(metric); page.addView(time24);
-        Button prefs = button("안전한 설정 항목 전송");
+        Button prefs = button(getString(R.string.diagnostic_send_preferences));
         prefs.setOnClickListener(view -> run(value -> value.sendPreferences(user.getText().toString(),
                 number(brightness, 255), breathing.isChecked(), metric.isChecked(), time24.isChecked())));
         page.addView(prefs);
@@ -612,14 +612,14 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
         operationView.setTextColor(ACCENT);
         panel.addView(operationView);
         LinearLayout row = horizontal();
-        Button visible = button("정상");
+        Button visible = button(getString(R.string.diagnostic_observed));
         visible.setOnClickListener(view -> run(value -> value.markObservation("VISIBLE RESULT")));
-        Button none = button("무변화");
+        Button none = button(getString(R.string.diagnostic_no_change));
         none.setOnClickListener(view -> run(value -> value.markObservation("NO VISIBLE RESULT")));
-        Button unexpected = button("오류/중단");
+        Button unexpected = button(getString(R.string.diagnostic_error_stop));
         unexpected.setOnClickListener(view -> run(value ->
                 value.markObservation("UNEXPECTED BEHAVIOR - STOP TEST")));
-        Button reset = button("RESET");
+        Button reset = button(getString(R.string.diagnostic_reset_operation));
         reset.setTextColor(Color.rgb(150, 35, 35));
         reset.setOnClickListener(view -> run(NoodoeService::resetOperationKeepingConnection));
         row.addView(visible, weighted()); row.addView(none, weighted());
@@ -947,7 +947,7 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
 
     private void refreshDevices(boolean discover) {
         if (bluetoothAdapter == null || !hasScanPermission() || !hasConnectPermission()) {
-            stateView.setText("Bluetooth 권한 또는 어댑터 없음");
+            stateView.setText(getString(R.string.diagnostic_no_bluetooth));
             requestRequiredPermissions();
             return;
         }
@@ -962,10 +962,10 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
             for (BluetoothDevice device : bluetoothAdapter.getBondedDevices()) addDevice(device);
             if (discover) {
                 bluetoothAdapter.cancelDiscovery();
-                stateView.setText(bluetoothAdapter.startDiscovery() ? "Classic Bluetooth 검색 중" : "검색 시작 실패");
+                stateView.setText(bluetoothAdapter.startDiscovery() ? getString(R.string.diagnostic_searching) : getString(R.string.diagnostic_scan_failed));
             }
         } catch (SecurityException error) {
-            stateView.setText("Bluetooth 권한 거부됨");
+            stateView.setText(getString(R.string.diagnostic_permission_denied));
         }
     }
 
@@ -974,8 +974,8 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
             devices.put(device.getAddress(), device);
             deviceLabels.clear();
             for (BluetoothDevice item : devices.values()) {
-                deviceLabels.add((item.getName() == null ? "Unknown" : item.getName()) + "\n"
-                        + item.getAddress() + (item.getBondState() == BluetoothDevice.BOND_BONDED ? "  [paired]" : ""));
+                deviceLabels.add((item.getName() == null ? getString(R.string.diagnostic_unknown_device) : item.getName()) + "\n"
+                        + item.getAddress() + (item.getBondState() == BluetoothDevice.BOND_BONDED ? getString(R.string.diagnostic_paired_marker) : ""));
             }
             if (deviceAdapter != null) deviceAdapter.notifyDataSetChanged();
         } catch (SecurityException ignored) {
@@ -1023,7 +1023,7 @@ public final class MainActivity extends Activity implements NoodoeService.Listen
     }
 
     private void run(ServiceAction action) {
-        if (service == null) stateView.setText("서비스 연결 대기 중"); else action.run(service);
+        if (service == null) stateView.setText(getString(R.string.diagnostic_service_waiting)); else action.run(service);
     }
 
     private ScrollView page(View child) {
