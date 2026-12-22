@@ -1,0 +1,47 @@
+name: Android PT-BR debug build
+
+on:
+  push:
+    branches: [pt-br]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-pt-br.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;34.0.0"
+      - name: Unit tests, lint, and debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+      - name: Verify APK and record SHA-256
+        working-directory: android/app/build/outputs/apk/debug
+        run: |
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs app-debug.apk
+          sha256sum app-debug.apk > SHA256SUMS.txt
+      - name: Upload debug APK for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenNoodoe-pt-BR-debug
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/debug/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
