@@ -18,7 +18,7 @@ Em **Informações do sistema**, os controles de diagnóstico têm rótulos em p
 
 ## Compilação
 
-Esta branch contém o código-fonte, não um novo APK assinado. Requer Android SDK 36, Java 17 ou 21 e Gradle 8.7 (wrapper incluído). Consulte a [documentação original](docs/en/quickstart.md).
+Esta branch contém o código-fonte, não um novo APK assinado. Requer Android SDK 36, Java 17 ou 21 e Gradle 8.7 (wrapper incluído). Consulte a [documentação de compilação em português](docs/pt-BR/quickstart.md).
 
 ```sh
 cd android
@@ -27,7 +27,19 @@ cd android
 
 O pacote mantém o identificador `io.opennoodoe.app`. Uma compilação com outra chave não pode ser instalada sobre o APK original sem removê-lo, o que poderá apagar dados locais. Não desinstale nem limpe dados apenas para experimentar a tradução; use ambiente de teste separado.
 
-- [Temas](docs/en/themes.md)
-- [Documentação](docs/en/quickstart.md)
-- [Privacidade](docs/en/privacy.md)
+- [Compilação e instalação](docs/pt-BR/quickstart.md)
+- [Conexão original](docs/pt-BR/connection.md)
+- [Enquadramento e confirmações](docs/pt-BR/framing.md)
+- [Comandos](docs/pt-BR/commands.md)
+- [Transferência de arquivos](docs/pt-BR/file-transfer.md)
+- [Galeria](docs/pt-BR/gallery.md)
+- [Temas](docs/pt-BR/themes.md)
+- [Protocolo estendido](docs/pt-BR/extended-protocol.md)
+- [Arquitetura](docs/pt-BR/architecture.md)
+- [Solução de problemas](docs/pt-BR/troubleshooting.md)
+- [Privacidade](docs/pt-BR/privacy.md)
+- [Notas de pesquisa](research/pt-BR/README.md)
+- [Exemplos](examples/README.pt-BR.md)
+- [Código Android](android/README.pt-BR.md)
+- [Histórico de alterações](CHANGELOG.pt-BR.md)
 - [Licença original](LICENSE) e [créditos](NOTICE)
