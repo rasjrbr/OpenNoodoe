@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -27,7 +27,12 @@ jobs:
           java-version: '17'
       - name: Android SDK
         run: |
-          sdkmanager "platforms;android-36" "build-tools;34.0.0"
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/apksigner"
+      - name: Existing portable protocol checks
+        run: |
+          python3 -m unittest discover -s examples -v
+          python3 examples/check_java.py
       - name: Unit tests, lint, and debug APK
         working-directory: android
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
