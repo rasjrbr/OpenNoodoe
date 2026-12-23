@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Debug build only: distinct launcher label, original release untouched. -->
+    <application android:label="OpenNoodoe PT-BR Test" tools:replace="android:label" />
+</manifest>
