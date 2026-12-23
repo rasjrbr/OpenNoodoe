@@ -52,6 +52,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Keep the original installed app and its data untouched during testing.
+            applicationIdSuffix ".ptbrtest"
+            versionNameSuffix "-ptbrtest"
+        }
         release {
             if (!releaseSigning.isEmpty()) {
                 signingConfig signingConfigs.release
