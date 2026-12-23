@@ -40,13 +40,17 @@ jobs:
         working-directory: android/app/build/outputs/apk/debug
         run: |
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs app-debug.apk
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging app-debug.apk > APKINFO.txt
+          grep -F "package: name='io.opennoodoe.app.ptbrtest'" APKINFO.txt
+          grep -F "application-label:'OpenNoodoe PT-BR Test'" APKINFO.txt
           sha256sum app-debug.apk > SHA256SUMS.txt
       - name: Upload debug APK for testing
         uses: actions/upload-artifact@v4
         with:
-          name: OpenNoodoe-pt-BR-debug
+          name: OpenNoodoe-pt-BR-test-side-by-side
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/apk/debug/SHA256SUMS.txt
+            android/app/build/outputs/apk/debug/APKINFO.txt
           if-no-files-found: error
           retention-days: 7
